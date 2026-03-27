@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;700;900&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    }
+    .flicker {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+    .grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    .scanline {
+      background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .redacted {
+      background-color: #000;
+      color: transparent;
+      user-select: none;
+    }
+    .typewriter {
+      font-family: 'Courier New', Courier, monospace;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#353534",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-tertiary": "#342f2d",
+            "on-secondary-container": "#a9beab",
+            "surface": "#131313",
+            "primary-fixed-dim": "#ffb4a8",
+            "on-surface-variant": "#e3beb8",
+            "secondary-container": "#3b4d3f",
+            "secondary": "#b7ccb9",
+            "on-primary-container": "#ff907f",
+            "on-primary-fixed-variant": "#920703",
+            "surface-container-low": "#1c1b1b",
+            "secondary-fixed": "#d3e8d5",
+            "surface-dim": "#131313",
+            "on-secondary": "#233427",
+            "on-error": "#690005",
+            "background": "#131313",
+            "on-error-container": "#ffdad6",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "outline": "#aa8984",
+            "on-primary-fixed": "#410000",
+            "tertiary-fixed-dim": "#cec5c1",
+            "surface-bright": "#3a3939",
+            "on-surface": "#e5e2e1",
+            "primary-fixed": "#ffdad4",
+            "surface-container-high": "#2a2a2a",
+            "surface-variant": "#353534",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary": "#690000",
+            "primary": "#ffb4a8",
+            "surface-container": "#201f1f",
+            "outline-variant": "#5a403c",
+            "inverse-primary": "#b52619",
+            "tertiary-container": "#47413f",
+            "on-tertiary-fixed": "#1f1b19",
+            "inverse-surface": "#e5e2e1",
+            "surface-tint": "#ffb4a8",
+            "inverse-on-surface": "#313030",
+            "tertiary": "#cec5c1",
+            "on-secondary-fixed": "#0e1f13",
+            "secondary-fixed-dim": "#b7ccb9",
+            "primary-container": "#8b0000",
+            "on-secondary-fixed-variant": "#394b3d",
+            "on-tertiary-container": "#b6adaa",
+            "tertiary-fixed": "#eae1dd",
+            "on-background": "#e5e2e1"
+          },
+          fontFamily: {
+            "headline": ["Newsreader"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "mono": ["Roboto Mono"]
+          },
+          borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-white overflow-hidden">
+<div class="fixed inset-0 grain"></div>
+<div class="fixed inset-0 scanline opacity-20"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full px-6 py-4 bg-[#131313] border-b-0 bg-gradient-to-b from-[#353534]/10 to-transparent">
+<div class="flex items-center gap-4">
+<h1 class="font-serif italic tracking-tighter Newsreader uppercase text-2xl font-bold tracking-widest text-[#8B0000]">EL ARCHIVO</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-[#B7CCB9] opacity-70 hover:animate-pulse hover:text-[#FFB4A8] transition-opacity duration-75">settings</button>
+<button class="material-symbols-outlined text-[#B7CCB9] opacity-70 hover:animate-pulse hover:text-[#FFB4A8] transition-opacity duration-75">terminal</button>
+</div>
+</header>
+<div class="flex h-screen pt-16">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full w-64 bg-[#0E0E0E] border-r border-[#353534]/10 shadow-[40px_0_40px_-20px_rgba(0,0,0,0.8)] pt-8 pb-4 shrink-0">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center overflow-hidden">
+<img alt="Profile Avatar" class="grayscale contrast-125" data-alt="extreme close up of a grainy black and white surveillance photo of a human eye with digital artifacts and scanlines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3JA0eZosRbpDpI-gsZGib9yOhcQhuLQ2qFUUIe9AsykxD0a9oFK0YqBPY2ERX_6d2fXGBRB3DTUFzhTEhwrPDR080M8jBQ8UgtJHW1Kz_jz-DCTJOLkKICkZVIYCk13aTZ3vWsWrikCxFB_rXJnFxKPC9PPpfnigkDunhBkaL5Whit74A3pZhnySgCLVjNM11fNA8Dfwd-Uocyp6ZoH2qGWq_phmKdZQ3DXCPnWdn3i-Q1zH1aQgcIcRpZSwGm6NT6IkxjwFyapII"/>
+</div>
+<div>
+<div class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem] text-[#8B0000] font-black">SUBJECT_00</div>
+<div class="font-mono text-[0.5rem] uppercase tracking-[0.05rem] text-[#B7CCB9]/40">STATUS: UNSTABLE</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<!-- EGO is active -->
+<a class="flex items-center gap-3 py-3 text-[#B7CCB9] border-l-2 border-[#8B0000] bg-gradient-to-r from-[#8B0000]/10 to-transparent pl-4 flicker transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem]">EGO</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#B7CCB9]/40 pl-4 hover:bg-[#353534]/20 hover:text-[#E5E2E1] transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem]">MEMORIA</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#B7CCB9]/40 pl-4 hover:bg-[#353534]/20 hover:text-[#E5E2E1] transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem]">INVENTARIO</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#B7CCB9]/40 pl-4 hover:bg-[#353534]/20 hover:text-[#E5E2E1] transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem]">MAPA</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#B7CCB9]/40 pl-4 hover:bg-[#353534]/20 hover:text-[#E5E2E1] transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+<span class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem]">RITUAL</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-primary-container text-on-surface font-mono text-[0.6875rem] uppercase tracking-[0.1rem] hover:brightness-125 transition-all mb-6">
+          INITIATE PROTOCOL
+        </button>
+<a class="flex items-center gap-3 py-2 text-[#B7CCB9]/40 hover:text-[#E5E2E1] transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+<span class="font-mono text-[0.6875rem] uppercase tracking-[0.1rem]">LOGOUT</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface p-8 md:p-12 relative">
+<div class="max-w-6xl mx-auto space-y-12">
+<!-- Header Section (Bento Style) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Character Portrait Card -->
+<div class="lg:col-span-4 bg-surface-container-high relative overflow-hidden group border border-outline-variant/10 shadow-xl p-4">
+<div class="absolute top-0 right-0 p-2 text-[0.5rem] font-mono text-secondary/30">FILE_REF: 88-X</div>
+<div class="relative aspect-[3/4] bg-black">
+<img alt="Subject Portrait" class="w-full h-full object-cover grayscale opacity-80 mix-blend-lighten" data-alt="haunting black and white portrait of a person in a hospital gown, grainy vintage film texture, black redaction bar over eyes, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQAYsSjTfuS0BltTilIloxNTJQGxounHThHoa1kltQUo0L_GRFCk7y8TQk70hCzcjmFjjhDCjHOmXx8oD3AEaRJjBFH49zdErm6lGYn9-nObxera5bkdbDWFYuQ4sPhSeWY1are6vCnofBtGVQEU2x3JxJ-eFGm6D14KJ1CCjUX_ayOwgcSbothyb4KMicY27f854ZIvkRXifE0FT-OtiKIs2E1tbGR2JxMcwOOw6SsWp1PImaaKu2hlprY93H48SZz3JM8AbqPYSn"/>
+<div class="absolute top-1/4 left-0 w-full h-8 bg-black/90 flex items-center justify-center">
+<span class="font-mono text-white tracking-[0.5rem] text-xs">[REDACTED]</span>
+</div>
+<div class="absolute inset-0 border-[16px] border-surface-container-high pointer-events-none"></div>
+</div>
+<div class="mt-4 space-y-1">
+<h2 class="font-headline text-2xl italic text-on-surface tracking-tight">Elias Thorne</h2>
+<p class="font-mono text-[0.65rem] text-primary uppercase tracking-widest">Designation: Harbinger</p>
+</div>
+</div>
+<!-- Vitals and Data -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Vitals Panel -->
+<div class="bg-surface-container-low border border-outline-variant/20 p-6 flex flex-col justify-between h-full relative">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-mono text-[0.6rem] text-secondary/60 block mb-1 uppercase tracking-tighter">Biometric Feed</span>
+<h3 class="font-headline text-lg uppercase tracking-wider">Monitor_Pulse_V3</h3>
+</div>
+<div class="text-right">
+<span class="font-mono text-[0.6rem] text-primary block mb-1 uppercase">Warning</span>
+<span class="font-mono text-xs text-primary flicker">CRITICAL INSTABILITY</span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Health -->
+<div class="space-y-2">
+<div class="flex justify-between font-mono text-[0.7rem] uppercase">
+<span>Vitality</span>
+<span class="text-on-surface">100 / 100</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest">
+<div class="h-full bg-on-surface w-full"></div>
+</div>
+</div>
+<!-- Trauma -->
+<div class="space-y-2">
+<div class="flex justify-between font-mono text-[0.7rem] uppercase">
+<span>Psychosomatic Trauma</span>
+<span class="text-primary">84%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest">
+<div class="h-full bg-primary-container w-[84%]"></div>
+</div>
+</div>
+<!-- Sanity -->
+<div class="space-y-2">
+<div class="flex justify-between font-mono text-[0.7rem] uppercase">
+<span>Ego Integrity</span>
+<span class="text-secondary">12%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest">
+<div class="h-full bg-secondary w-[12%] shadow-[0_0_10px_rgba(183,204,185,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Attributes Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container border border-outline-variant/10 p-4 group hover:border-primary/40 transition-colors">
+<span class="font-mono text-[0.6rem] text-secondary/50 block mb-2 uppercase">STR</span>
+<span class="font-mono text-2xl text-on-surface">14</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/10 p-4 group hover:border-primary/40 transition-colors">
+<span class="font-mono text-[0.6rem] text-secondary/50 block mb-2 uppercase">PER</span>
+<span class="font-mono text-2xl text-on-surface">18</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/10 p-4 group hover:border-primary/40 transition-colors">
+<span class="font-mono text-[0.6rem] text-secondary/50 block mb-2 uppercase">END</span>
+<span class="font-mono text-2xl text-on-surface">11</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/10 p-4 group hover:border-primary/40 transition-colors">
+<span class="font-mono text-[0.6rem] text-secondary/50 block mb-2 uppercase">WILL</span>
+<span class="font-mono text-2xl text-primary">06</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Content Section -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Bio/Lore Section -->
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<h3 class="font-headline text-xl italic text-secondary">BIOGRAFÍA</h3>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<div class="typewriter text-xs leading-relaxed text-on-surface/80 space-y-4 bg-surface-container-low p-6 border-l border-outline-variant/40">
+<p>Subject was recovered from the <span class="redacted">SHADOW MINE 4</span> outskirts during the second cycle. Shows high resilience to fog density but exhibits <span class="line-through decoration-primary">persistent hallucinations</span> auditory anomalies.</p>
+<p>Prior to induction, Subject was a <span class="redacted">PROFESSOR OF ANTHROPOLOGY</span> at the University of Oakhaven. All records of family have been <span class="text-primary font-bold">REDACTED BY ORDER 09</span>.</p>
+<p>Current behavior suggests a recursive trauma loop. Subject constantly refers to a "Rust King" that does not exist in our database. Recommend <span class="redacted">TERMINATION</span> immediate monitoring.</p>
+</div>
+</div>
+<!-- Inventory Snippet -->
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<h3 class="font-headline text-xl italic text-secondary">INVENTARIO_BREVE</h3>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 bg-surface-container p-3 border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">handyman</span>
+</div>
+<div class="flex-1">
+<div class="font-mono text-[0.7rem] text-on-surface uppercase">Rusted Pipe Wrench</div>
+<div class="font-mono text-[0.55rem] text-secondary/40">WEIGHT: 1.4kg | COND: POOR</div>
+</div>
+<div class="font-mono text-[0.7rem] text-primary">DNG: 4-6</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 bg-surface-container p-3 border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">flashlight_on</span>
+</div>
+<div class="flex-1">
+<div class="font-mono text-[0.7rem] text-on-surface uppercase">Damaged Flashlight</div>
+<div class="font-mono text-[0.55rem] text-secondary/40">BATTERY: 04% | RANGE: 2m</div>
+</div>
+<div class="font-mono text-[0.7rem] text-secondary">UTILITY</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 bg-surface-container p-3 border border-outline-variant/10 opacity-50">
+<div class="w-12 h-12 bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div class="flex-1">
+<div class="font-mono text-[0.7rem] text-on-surface uppercase">Unlabeled Sedatives</div>
+<div class="font-mono text-[0.55rem] text-secondary/40">QTY: 0 | EMPTY CONTAINER</div>
+</div>
+<div class="font-mono text-[0.7rem] text-primary">MED</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Corner Decorations -->
+<div class="fixed bottom-0 right-0 p-8 pointer-events-none opacity-20">
+<div class="font-mono text-[10rem] font-black text-outline-variant select-none">00</div>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation for Mobile -->
+<footer class="md:hidden fixed bottom-0 left-0 right-0 bg-[#0E0E0E] flex justify-around py-3 border-t-0 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-50">
+<button class="flex flex-col items-center gap-1 text-[#8B0000] brightness-125">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[0.6rem] font-mono uppercase">EGO</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#B7CCB9] opacity-70">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="text-[0.6rem] font-mono uppercase">MEM</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#B7CCB9] opacity-70">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[0.6rem] font-mono uppercase">INV</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#B7CCB9] opacity-70">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[0.6rem] font-mono uppercase">MAP</span>
+</button>
+</footer>
+</body></html>

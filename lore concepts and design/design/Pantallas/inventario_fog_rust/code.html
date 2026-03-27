@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#8b0000",
+                        "on-secondary-fixed-variant": "#394b3d",
+                        "tertiary": "#cec5c1",
+                        "outline-variant": "#5a403c",
+                        "on-background": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary-fixed-variant": "#920703",
+                        "tertiary-fixed-dim": "#cec5c1",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-secondary-container": "#a9beab",
+                        "surface-dim": "#131313",
+                        "secondary": "#b7ccb9",
+                        "outline": "#aa8984",
+                        "on-primary-container": "#ff907f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary": "#690000",
+                        "secondary-fixed": "#d3e8d5",
+                        "tertiary-fixed": "#eae1dd",
+                        "surface-container-highest": "#353534",
+                        "surface": "#131313",
+                        "inverse-primary": "#b52619",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#3a3939",
+                        "on-tertiary-fixed-variant": "#4b4643",
+                        "on-primary-fixed": "#410000",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#0e1f13",
+                        "background": "#131313",
+                        "on-secondary": "#233427",
+                        "on-tertiary-container": "#b6adaa",
+                        "on-tertiary-fixed": "#1f1b19",
+                        "surface-variant": "#353534",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface": "#e5e2e1",
+                        "secondary-container": "#3b4d3f",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "surface-tint": "#ffb4a8",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-fixed-dim": "#b7ccb9",
+                        "on-surface-variant": "#e3beb8",
+                        "on-tertiary": "#342f2d",
+                        "tertiary-container": "#47413f",
+                        "primary": "#ffb4a8"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .noise-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .rust-bar {
+            width: 2px;
+            background-color: #8b0000;
+        }
+        .glitch-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .glitch-effect::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(139, 0, 0, 0.1) 50%, transparent 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen overflow-hidden">
+<div class="noise-overlay fixed inset-0 z-[100]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#131313] dark:bg-[#0E0E0E]">
+<div class="flex items-center gap-4">
+<span class="font-serif italic text-2xl text-[#8B0000] dark:text-[#FFB4A8]">FOG &amp; RUST</span>
+<div class="h-8 w-px bg-surface-container-highest mx-4"></div>
+<h1 class="font-serif uppercase tracking-widest text-[1.75rem] dark:text-[#E5E2E1]">INVENTORY</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-[#AA8984] opacity-60 hover:text-[#B7CCB9] hover:opacity-100 transition-opacity duration-300 cursor-pointer">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="font-mono text-[10px] tracking-widest uppercase">Log_042</span>
+</div>
+<span class="material-symbols-outlined text-[#AA8984] opacity-60 hover:text-[#B7CCB9] cursor-pointer">settings</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-b from-[#353534] to-transparent h-px opacity-30"></div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full z-40 flex flex-col pt-24 w-64 bg-[#0E0E0E] dark:bg-[#131313] shadow-[40px_0_40px_rgba(0,0,0,0.8)]">
+<div class="px-8 mb-12">
+<p class="font-mono uppercase tracking-tighter text-[0.6875rem] text-[#B7CCB9]">SUBJECT_042</p>
+<p class="font-mono uppercase tracking-tighter text-[0.5rem] text-[#AA8984]/50">VITAL SIGNS: STABLE</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 text-[#AA8984]/50 pl-8 py-3 hover:text-[#AA8984] hover:bg-[#353534]/10 hover:tracking-widest transition-all font-mono uppercase tracking-tighter text-[0.6875rem]" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+<span>ARCHIVE</span>
+</a>
+<a class="flex items-center gap-4 text-[#B7CCB9] border-l-2 border-[#8B0000] pl-8 py-3 bg-[#353534]/20 font-mono uppercase tracking-tighter text-[0.6875rem]" href="#">
+<span class="material-symbols-outlined text-lg">security</span>
+<span>EQUIPMENT</span>
+</a>
+<a class="flex items-center gap-4 text-[#AA8984]/50 pl-8 py-3 hover:text-[#AA8984] hover:bg-[#353534]/10 hover:tracking-widest transition-all font-mono uppercase tracking-tighter text-[0.6875rem]" href="#">
+<span class="material-symbols-outlined text-lg">explore</span>
+<span>MAP</span>
+</a>
+<a class="flex items-center gap-4 text-[#AA8984]/50 pl-8 py-3 hover:text-[#AA8984] hover:bg-[#353534]/10 hover:tracking-widest transition-all font-mono uppercase tracking-tighter text-[0.6875rem]" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span>
+<span>DATA</span>
+</a>
+</div>
+<div class="mt-auto p-8 opacity-20">
+<div class="w-full h-px bg-[#AA8984] mb-2"></div>
+<p class="font-mono text-[8px] uppercase tracking-[0.2em]">CONNECTION: SECURE</p>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-16 px-12 grid grid-cols-12 gap-8 h-screen overflow-hidden">
+<!-- Left Column: Item Grid -->
+<div class="col-span-7 flex flex-col gap-8 h-full">
+<div class="flex items-end justify-between border-b border-outline-variant/30 pb-4">
+<div class="flex gap-8">
+<button class="font-mono text-[10px] tracking-widest text-[#B7CCB9] border-b border-[#8B0000] pb-2">ALL_ITEMS</button>
+<button class="font-mono text-[10px] tracking-widest text-[#AA8984]/40 hover:text-[#AA8984] transition-colors pb-2">TODO</button>
+<button class="font-mono text-[10px] tracking-widest text-[#AA8984]/40 hover:text-[#AA8984] transition-colors pb-2">EQUIPMENT</button>
+<button class="font-mono text-[10px] tracking-widest text-[#AA8984]/40 hover:text-[#AA8984] transition-colors pb-2">CONSUMABLES</button>
+<button class="font-mono text-[10px] tracking-widest text-[#AA8984]/40 hover:text-[#AA8984] transition-colors pb-2">KEY_ITEMS</button>
+</div>
+<div class="font-mono text-[10px] text-[#AA8984]/40">STORAGE: 08/16</div>
+</div>
+<!-- 4x4 Item Grid -->
+<div class="grid grid-cols-4 gap-4 pb-12 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Row 1 -->
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10 group cursor-pointer hover:border-secondary/50 transition-colors p-1 relative">
+<img alt="Rusted key" class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-500" data-alt="close-up of an ancient rusted iron key with intricate bow on a dark gritty metallic surface, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANr9Cd7HyXJHurWmcjV0NORF4iSzfVCU6ODuTcRqVlDqSJYMsQUgbc8MvDrRYP66gzpoVkiKblpUD1NrMth1YujFOUhPJM9Yk9Z8jiB2YUQUFOrLM_A2rYFBDevNFg7pM-ZSWZaB0zUZUgSRJqkqm5OhNx8CwjlICcFoWtzIqR9EOkVjx7VwfOPDU2dMDQJEDkvSNQxk6JohuH7YLaSlYSGBapQm6GGs4kd8iVI62SQMyitlkIC_Fh_HsjhIjaV3_lfrrXS889K-4n"/>
+<div class="absolute bottom-1 right-1 font-mono text-[8px] text-secondary">01</div>
+<div class="absolute top-0 left-0 w-1 h-4 bg-primary-container"></div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-secondary/40 p-1 relative shadow-[0_0_15px_rgba(183,204,185,0.1)]">
+<img alt="Medical ampoule" class="w-full h-full object-cover" data-alt="small cracked glass medical ampoule with mysterious dark liquid inside, high contrast dark background, grainy texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVqqZT-FDYOgq9hMv4guv14xLRXrA7rZt4nLlU2aI8-4RuN5lt0g2OuutXEUni8xxbFjKTEelE3ptkTy0jXDcgVmUNl9kif8j360UDkQSXW-4xuD4_3GIbyaMWOj74px7hSQJCzb9By6yICZfmRxmo1vNQgt02YbT7LifPMhmd6perdt9ni4GNiygL2XV4bTmxE4xH-tWPKCFImdu2Gj_J6ht3OAGe8aqe55x8d6tSf_fb376jz7JWwa6ecF-FQcr5mbd2v19_AeZc"/>
+<div class="absolute bottom-1 right-1 font-mono text-[8px] text-secondary">02</div>
+<div class="absolute top-0 left-0 w-1 h-4 bg-secondary"></div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10 group cursor-pointer hover:border-secondary/50 transition-colors p-1 relative">
+<img alt="Blood stained note" class="w-full h-full object-cover grayscale opacity-80" data-alt="a crumpled piece of aged yellowed paper with dark reddish stains and illegible messy handwriting, dramatic low light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA411l7_Mo7HFcc56cG9fljcgW5Xt2w9hNwZd_aiAIa8uGKNN9-HXY3NZ1maFeq3p0izpNA5XqcB4Q48AZfUNJNNetkMXumFHS5fFb5sJ5WYYtXUGTIsnLQB5rYoxwraQGhMKwh2Wxu83oyVcq9vtMXWwSkNhtqtzEfw_sMxL1ZNUQ_CKwGWmzBLR81KbOuuS_TDhGrGyJMyZv1p5pQ1XDgyHjLToqmM0uIfq5KpWeGMBk4Id4AUjN1EoTB4ppZs6jkyHz823kJhVr_"/>
+<div class="absolute bottom-1 right-1 font-mono text-[8px] text-secondary">01</div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10 group cursor-pointer hover:border-secondary/50 transition-colors p-1 relative">
+<img alt="Heavy iron pipe" class="w-full h-full object-cover grayscale opacity-80" data-alt="thick heavy rusted industrial iron pipe section laying on cold concrete floor, dark moody atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEoZuQvy3qudG5Kl6OyWvrh1zQma7GfSfPQLVXK4dh6wbLfDefDPqwOxTR3evPMpN0AgOvcKOofVlqtlzrWBGpSvR_oRNZTYE7EIQ1-UeRK5xgumrhDEIpCMr5xYrK7bT_Pa-CU_-su5c7dU_v6d0ZF8YuZ-lvR6yKqdH7wRnaAEgVWz4PnLNQvJDkFWK4oPK6soekZSp4HrgZohumlQF6p-3vwOxRg1wle50681QHw4AyU62HriHTXZAzSxqj0m4PzEnfY0H7BDEN"/>
+<div class="absolute bottom-1 right-1 font-mono text-[8px] text-secondary">01</div>
+</div>
+<!-- Row 2 -->
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10 group cursor-pointer hover:border-secondary/50 transition-colors p-1 relative">
+<img alt="Compass" class="w-full h-full object-cover grayscale opacity-80" data-alt="old brass nautical compass with cracked glass face, sitting in dark shadows, moody technical photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfSbxYS6dtoKnV2g_m9OIICnVK5GboxMfGwH7UvR5avi28wMPjeXviqRkZxt1ic9iU467FY8YAE1zo7YXteWahnzr6YXaXZ_NMHD7-yJ5LYqRG7uDun1uZ1QJl3CKHxM0Jfy9LXI6HHpeWQy9bk4AGq1UcdhRUmSUBHKaPAOkNDKfp-RMGuBxosYJZxIkrNdadD1g_ESxDtDaWPnLo7J4snLtKSG_CpNY-9YUMD9etgWVruebPqOrc9q1766KMAWufgM3nsK9-iOWj"/>
+<div class="absolute bottom-1 right-1 font-mono text-[8px] text-secondary">01</div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10"></div>
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10 p-1 relative">
+<img alt="Lighter" class="w-full h-full object-cover grayscale opacity-80" data-alt="vintage chrome lighter with scratches and wear, flickering flame in total darkness, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqEtOYjZnOpH0J-zvJJbcwWSqenScraIGEQvps94P1KAaysmsG4nePj-IZDYflw31gMVU4ex8t3NvjlXuk727cxZ9GIzy8fpAS-ypKR7qcJKO5V73b_U1Kxfb6EKHy-DpNkR2997XWZ95RPIaANGgeU_86ZCTdl6nIzuLdWblsYGjvEFczfwkA114tQt9-phjtmY54iLltukJAfp1kt8Y-PgsJCACy5hAZDvD6azYP8n9Blr_PNDkyi9UGbYCZfZu-sW7vqW5CAanZ"/>
+</div>
+<div class="aspect-square bg-surface-container-high border border-outline-variant/10"></div>
+<!-- Row 3 & 4 (Empty placeholders) -->
+<div class="aspect-square bg-surface-container-low border border-outline-variant/5"></div>
+<div class="aspect-square bg-surface-container-low border border-outline-variant/5"></div>
+<div class="aspect-square bg-surface-container-low border border-outline-variant/5"></div>
+<div class="aspect-square bg-surface-container-low border border-outline-variant/5"></div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant/5 opacity-50"></div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant/5 opacity-50"></div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant/5 opacity-50"></div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant/5 opacity-50"></div>
+</div>
+</div>
+<!-- Right Column: Inspection Panel -->
+<div class="col-span-5 flex flex-col bg-surface-container-low border-l border-outline-variant/20 p-8 relative overflow-hidden">
+<!-- Glitch Background Element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/5 blur-3xl rounded-full -mr-16 -mt-16"></div>
+<div class="mb-8">
+<span class="font-mono text-[10px] tracking-widest text-secondary mb-2 block uppercase">ITEM_ID: AM-204-X</span>
+<h2 class="font-headline text-4xl text-on-surface leading-tight tracking-tight italic">Cracked Medical Ampoule</h2>
+</div>
+<!-- Detailed Image with Glitch -->
+<div class="w-full aspect-video bg-surface-container-highest mb-8 relative glitch-effect border border-outline-variant/20">
+<img alt="Large medical ampoule" class="w-full h-full object-cover opacity-60 mix-blend-lighten" data-alt="macro close-up of a shattered medical ampoule with glowing green residue, dark industrial setting, heavy grain and noise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2wTbbBZmZg7eZ-WUeJ60UjpT5pRaLqDnTfvBMgKKn-s2o6mxRMAh6IsmC08Vje0j7qyS8Qy8IXy2BFEV17T_U7CmwTNHIbGiTOWiPadrf_xCAAnsbl3nmYKBOaBx6sa-jBwbez8kAN-ygCDJXW7TO9WZNv231cP4hlq9acGbWXEj4d4J7-8KktiDMPGT6gwEPibM4jlZJzImCWPC1T_Kh6ZfxZorV1xa6Xce9rZirrRmr61-9HnjUKIiE8fevBu_FVUQN882-YQ5a"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="mb-10">
+<p class="font-headline text-lg text-on-surface-variant leading-relaxed italic border-l-2 border-primary-container pl-4">
+                    "The glass is warm to the touch. Inside, a viscous fluid pulses with a faint, rhythmic light. It smells of copper and damp earth."
+                </p>
+</div>
+<!-- Mechanical Stats -->
+<div class="space-y-4 mb-12">
+<div class="flex justify-between items-center group">
+<span class="font-mono text-[11px] text-[#AA8984]/60 uppercase tracking-widest">Weight</span>
+<div class="flex-grow mx-4 border-b border-dotted border-outline-variant/30"></div>
+<span class="font-mono text-sm text-on-surface">0.2 kg</span>
+</div>
+<div class="flex justify-between items-center group">
+<span class="font-mono text-[11px] text-[#AA8984]/60 uppercase tracking-widest">Durability</span>
+<div class="flex-grow mx-4 border-b border-dotted border-outline-variant/30"></div>
+<div class="flex gap-1">
+<div class="w-8 h-1 bg-secondary"></div>
+<div class="w-8 h-1 bg-outline-variant/40"></div>
+<div class="w-8 h-1 bg-outline-variant/40"></div>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="font-mono text-[11px] text-[#AA8984]/60 uppercase tracking-widest">Potential</span>
+<div class="flex-grow mx-4 border-b border-dotted border-outline-variant/30"></div>
+<span class="font-mono text-sm text-primary-fixed-dim">CRITICAL</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-auto grid grid-cols-2 gap-4">
+<button class="col-span-2 py-4 bg-primary-container text-on-primary font-mono text-xs tracking-[0.2em] uppercase hover:bg-on-primary-fixed-variant transition-all active:scale-[0.98] border border-outline/20">
+                    USE_STIMULANT
+                </button>
+<button class="py-3 bg-transparent border border-outline/40 text-[#AA8984] font-mono text-[10px] tracking-widest uppercase hover:text-on-surface hover:border-on-surface transition-all active:scale-[0.98]">
+                    EQUIP
+                </button>
+<button class="py-3 bg-transparent border border-outline/40 text-[#AA8984] font-mono text-[10px] tracking-widest uppercase hover:text-primary transition-all active:scale-[0.98]">
+                    DISCARD
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-[#0E0E0E] backdrop-blur-md border-t border-[#AA8984]/10 z-50">
+<div class="flex flex-col items-center justify-center text-[#B7CCB9] scale-110 cursor-pointer">
+<span class="material-symbols-outlined text-xl">vpn_key</span>
+<span class="font-mono text-[10px] tracking-[0.1rem] uppercase">KEY ITEMS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#AA8984]/40 hover:text-[#B7CCB9] transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-xl group-hover:animate-pulse">medical_services</span>
+<span class="font-mono text-[10px] tracking-[0.1rem] uppercase">CONSUMABLES</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#AA8984]/40 hover:text-[#B7CCB9] transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-xl group-hover:animate-pulse">swords</span>
+<span class="font-mono text-[10px] tracking-[0.1rem] uppercase">WEAPONS</span>
+</div>
+</footer>
+<!-- Corner Decorative Element -->
+<div class="fixed top-0 left-0 w-2 h-2 bg-primary-container z-[60]"></div>
+<div class="fixed bottom-0 right-0 w-2 h-2 bg-primary-container z-[60]"></div>
+</body></html>

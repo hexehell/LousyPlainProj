@@ -1,0 +1,59 @@
+Diseña la propuesta de pantallas web responsive y mobile-first para una app de juego de rol narrativo inspirada en Silent Hill.
+
+Quiero que pienses como un UI/UX designer senior y propongas interfaces para tres tipos de usuario:
+- jugador
+- GM
+- administrador
+
+Necesito:
+- dirección visual general
+- paleta de color
+- tipografías
+- componentes base
+- navegación general
+- pantallas principales por rol
+- wireframes verbales
+- recomendaciones mobile-first
+- adaptación a escritorio
+- buenas prácticas de usabilidad
+- riesgos de diseño a evitar
+
+La estética debe ser oscura, opresiva, psicológica y elegante, inspirada en Silent Hill, pero sin perder claridad ni usabilidad.
+
+Incluye estas pantallas:
+- landing
+- login
+- registro
+- unirse a partida
+- dashboard jugador
+- ficha de personaje
+- inventario
+- diario / pistas
+- estado mental
+- dashboard GM
+- campañas
+- sesiones
+- escenas
+- eventos
+- pistas
+- personajes
+- mapa maestro
+- panel de tensión / terror
+- dashboard admin
+- usuarios
+- permisos
+- configuración
+- métricas
+
+Para cada pantalla indica:
+- objetivo
+- estructura visual
+- componentes
+- layout móvil
+- layout escritorio
+- acciones principales
+- notas de UX
+- notas de estilo
+
+No me des código. No me hables del backend. Enfócate por completo en diseño de interfaces y experiencia de usuario.
+Quiero una respuesta profesional, detallada y lista para convertir en mockups de Figma.

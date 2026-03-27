@@ -1,0 +1,35 @@
+Se entra atraves del login
+Si la partida ya inicio para el personaje lo manda directamente al Dashboard
+Si la partida no ha empezado lo desloguea y le manda un mensaje de que la partida para el personaje aun no esta lista
+En el dashboard muestra menu izquierdo con las siguientes opciones:
+-Status : Muestra la informacion basica del personaje, salud, trauma, cordura, fotografia de la cara, nombre, edad, estado psiquico, resumen general de su situacion actual
+-Inventory : Muestra el inventario del personaje, objetos, objetos curativos, armas
+-Journal : Muestra el diario del personaje, notas, 
+-Mental State : Muestra el estado mental del personaje, alucinaciones, miedos, etc
+-Map : Muestra el mapa del pueblo, lugares, etc
+-Logout
+Los estados del juego son:
+-No iniciado: El personaje aun no ha entrado al juego
+-Iniciado: El personaje ha entrado al juego y puede jugar
+ --Espera: El personaje esta esperando a que el GM le indique que hacer
+    ---Acciones de observacion: 
+        ----Puede navegar el inventario 
+        ----Puede leer el diario
+        ----Puede revisar su estado mental
+        ----Puede revisar el mapa
+    ---Acciones de interaccion: 
+        ----Puede escribir en Journal las notas que desee
+        ----Puede observar los objetos del inventario
+        ----No puede moverse
+        ----No puede curarse
+        ----No puede usar objetos
+        ----No puede hablar con otros personajes
+        ----No puede interactuar con el entorno
+
+
+ --Jugando: El personaje tiene una serie de acciones por realizar.
+    ---Acciones de movimiento:  
+    ---Acciones de investigacion: 
+    ---Acciones de interaccion: 
+    ---Acciones de combate: 
+ -Finalizado: El personaje ha finalizado la partida

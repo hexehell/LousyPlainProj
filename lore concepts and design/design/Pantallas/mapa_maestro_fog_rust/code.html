@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EL ARCHIVO - MAPA MAESTRO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;700&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#0e1f13",
+              "on-primary-container": "#ff907f",
+              "inverse-on-surface": "#313030",
+              "on-secondary": "#233427",
+              "surface-container-lowest": "#0e0e0e",
+              "on-secondary-fixed-variant": "#394b3d",
+              "tertiary-fixed": "#eae1dd",
+              "primary-container": "#8b0000",
+              "outline-variant": "#5a403c",
+              "on-primary": "#690000",
+              "error-container": "#93000a",
+              "on-tertiary-fixed": "#1f1b19",
+              "on-surface": "#e5e2e1",
+              "on-tertiary-container": "#b6adaa",
+              "surface-variant": "#353534",
+              "surface-tint": "#ffb4a8",
+              "surface-container-high": "#2a2a2a",
+              "background": "#131313",
+              "tertiary-fixed-dim": "#cec5c1",
+              "surface-container-low": "#1c1b1b",
+              "on-surface-variant": "#e3beb8",
+              "error": "#ffb4ab",
+              "on-primary-fixed-variant": "#920703",
+              "secondary": "#b7ccb9",
+              "outline": "#aa8984",
+              "on-secondary-container": "#a9beab",
+              "surface-container-highest": "#353534",
+              "secondary-fixed-dim": "#b7ccb9",
+              "secondary-container": "#3b4d3f",
+              "on-tertiary-fixed-variant": "#4b4643",
+              "surface-bright": "#3a3939",
+              "primary-fixed": "#ffdad4",
+              "on-error": "#690005",
+              "on-tertiary": "#342f2d",
+              "primary-fixed-dim": "#ffb4a8",
+              "primary": "#ffb4a8",
+              "on-background": "#e5e2e1",
+              "surface-container": "#201f1f",
+              "inverse-surface": "#e5e2e1",
+              "secondary-fixed": "#d3e8d5",
+              "inverse-primary": "#b52619",
+              "surface-dim": "#131313",
+              "surface": "#131313",
+              "on-error-container": "#ffdad6",
+              "tertiary-container": "#47413f",
+              "tertiary": "#cec5c1",
+              "on-primary-fixed": "#410000"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"],
+              "mono": ["Roboto Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .scanline-overlay {
+            background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .map-texture {
+            mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+        }
+        .fog-of-war {
+            background: radial-gradient(circle at 40% 50%, transparent 10%, #0e0e0e 60%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#131313] bg-gradient-to-b from-[#131313] to-transparent shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+<div class="flex items-center gap-4">
+<button class="text-[#8B0000] hover:text-[#B7CCB9] transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<h1 class="text-2xl font-serif text-[#E5E2E1] tracking-[0.2em] italic uppercase">EL ARCHIVO</h1>
+</div>
+<div class="flex items-center gap-6 font-mono text-[10px] tracking-widest text-[#B7CCB9]/60">
+<div class="flex flex-col items-end">
+<span>LATENCY: 12ms</span>
+<span class="text-[#8B0000]">COORD: 52.3676° N</span>
+</div>
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Map Canvas -->
+<main class="relative w-screen h-screen overflow-hidden bg-surface-container-lowest">
+<!-- Base Map Layer -->
+<div class="absolute inset-0 z-0 opacity-40 map-texture">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-150" data-alt="high contrast black and white architectural blueprint of an old asylum building with grainy texture and ink stains" data-location="Silent Hill" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIPj_Jr58pXV80EXRb10rmUFFK4ladsnyrXfe5fuTdZNDtjFC7M8H-OKGXQBE9EZJLUpaQf14dJkcAcHYlw9N0olUORD7gmIvMjpf5S7tYoXTWgJnBLiTsUtDW901-ty7HUwcPiNapiisRDiscIyWwzuGBhSfFYr3SRnFE3mChAIdzaCnuCv0N81NOMWcEYsxtgwspNvp0nr2G4KgltjKuiGvNNMwV9Jmxjyejx_FybfDyWcP0sYFIxqOjGIsR6hLRTDebpk-v-llP"/>
+</div>
+<!-- Fog of War Layer -->
+<div class="absolute inset-0 z-10 fog-of-war opacity-90 mix-blend-multiply pointer-events-none"></div>
+<!-- Grid Overlay -->
+<div class="absolute inset-0 z-20 pointer-events-none grid grid-cols-6 grid-rows-6 border border-outline-variant/10">
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 1-A</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 1-B</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 1-C</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 1-D</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 1-E</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 1-F</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 2-A</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30 bg-primary-container/5">SECTOR 2-B</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 2-C</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 2-D</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 2-E</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 2-F</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 3-A</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 3-B</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 3-C</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 3-D</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 3-E</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 3-F</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 4-A</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 4-B</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 4-C</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 4-D</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 4-E</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 4-F</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 5-A</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 5-B</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 5-C</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 5-D</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 5-E</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 5-F</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 6-A</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 6-B</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 6-C</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 6-D</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 6-E</div>
+<div class="border border-outline-variant/5 flex items-start p-2 font-mono text-[9px] text-secondary/30">SECTOR 6-F</div>
+</div>
+<!-- POI Markers -->
+<div class="absolute inset-0 z-30">
+<!-- Sanitarium -->
+<button class="absolute top-[35%] left-[42%] group" title="Sanitarium">
+<div class="relative">
+<span class="material-symbols-outlined text-[#8B0000] text-4xl drop-shadow-[0_0_8px_rgba(139,0,0,0.8)] transition-transform group-hover:scale-110">local_hospital</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container-high px-3 py-1 border-l-2 border-primary-container hidden group-hover:block whitespace-nowrap">
+<span class="font-headline text-sm italic">Sanitatorio de Almas</span>
+<div class="text-[8px] font-mono uppercase text-secondary/60">SECTOR 2-B // ACTIVO</div>
+</div>
+</div>
+</button>
+<!-- Police Station -->
+<button class="absolute top-[55%] left-[15%] group opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all" title="Police Station">
+<div class="relative">
+<span class="material-symbols-outlined text-secondary text-3xl">local_police</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container-high px-3 py-1 border-l-2 border-outline-variant hidden group-hover:block whitespace-nowrap">
+<span class="font-headline text-sm italic">Comisaría del Sector 4</span>
+<div class="text-[8px] font-mono uppercase text-secondary/60">SECTOR 4-A // SIN CONEXIÓN</div>
+</div>
+</div>
+</button>
+<!-- Warehouse -->
+<button class="absolute top-[20%] left-[70%] group" title="Warehouse">
+<div class="relative">
+<span class="material-symbols-outlined text-secondary text-3xl opacity-80 group-hover:opacity-100">factory</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container-high px-3 py-1 border-l-2 border-secondary hidden group-hover:block whitespace-nowrap">
+<span class="font-headline text-sm italic">Almacén de Suministros</span>
+<div class="text-[8px] font-mono uppercase text-secondary/60">SECTOR 1-E // RESTRINGIDO</div>
+</div>
+</div>
+</button>
+</div>
+<!-- Details Overlay (Static Sample) -->
+<div class="absolute top-24 left-10 z-40 w-80 bg-[#0E0E0E]/80 backdrop-blur-xl border border-outline-variant/20 p-6 flex flex-col gap-4 shadow-[40px_0_60px_rgba(0,0,0,0.9)]">
+<div class="flex justify-between items-start">
+<h2 class="font-headline text-2xl italic text-on-surface">Expediente_044</h2>
+<span class="material-symbols-outlined text-primary-container text-lg">warning</span>
+</div>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+                El edificio central del sanitatorio presenta altos niveles de interferencia psíquica. Se recomienda el uso de equipo de protección de Nivel III. El sector 2-B permanece bajo vigilancia constante.
+            </p>
+<div class="border-t border-outline-variant/10 pt-4 flex flex-col gap-2">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-secondary/50">ESTADO:</span>
+<span class="text-[#8B0000]">EN PELIGRO</span>
+</div>
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-secondary/50">ÚLTIMA SEÑAL:</span>
+<span class="text-on-surface">HACE 4 MIN</span>
+</div>
+</div>
+<button class="w-full py-2 bg-primary-container text-on-surface font-mono text-[10px] tracking-widest uppercase border border-outline/40 hover:bg-primary-container/80 transition-colors">
+                ACCEDER AL ARCHIVO
+            </button>
+</div>
+<!-- Legend / Controls (BottomNavBar Logic) -->
+<nav class="fixed bottom-10 right-10 z-50 flex flex-col gap-6">
+<div class="flex flex-col gap-2 bg-surface-container-highest/60 backdrop-blur-md p-4 border border-outline-variant/20">
+<div class="flex items-center gap-3 text-secondary/40 hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+<span class="font-mono text-[9px] font-bold uppercase tracking-widest">Acercar</span>
+</div>
+<div class="flex items-center gap-3 text-secondary/40 hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm">zoom_out</span>
+<span class="font-mono text-[9px] font-bold uppercase tracking-widest">Alejar</span>
+</div>
+<div class="flex items-center gap-3 text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm">my_location</span>
+<span class="font-mono text-[9px] font-bold uppercase tracking-widest">Centrar</span>
+</div>
+<div class="flex items-center gap-3 text-secondary/40 hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span class="font-mono text-[9px] font-bold uppercase tracking-widest">Filtrar</span>
+</div>
+</div>
+</nav>
+<!-- Aesthetic Overlays -->
+<div class="grain-overlay fixed inset-0 z-[100]"></div>
+<div class="scanline-overlay fixed inset-0 z-[101]"></div>
+</main>
+<!-- SideNavBar (Hidden by default, structure provided) -->
+<aside class="fixed left-0 top-0 h-full z-[100] flex flex-col p-8 bg-[#0E0E0E]/90 backdrop-blur-xl w-72 border-r border-[#353534]/10 transform -translate-x-full transition-transform duration-500 ease-in-out">
+<div class="flex flex-col gap-1 mb-12">
+<h2 class="text-lg font-serif text-[#8B0000] uppercase italic">OPERATOR_09</h2>
+<span class="font-mono text-[10px] text-secondary/50 tracking-widest">SECTOR: SILENCE</span>
+</div>
+<nav class="flex flex-col gap-8">
+<a class="flex items-center gap-4 text-[#B7CCB9] border-l-2 border-[#8B0000] bg-[#353534]/20 p-2 font-mono text-[11px] uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">map</span>
+                Mapa
+            </a>
+<a class="flex items-center gap-4 text-[#E5E2E1]/40 hover:text-[#E5E2E1] p-2 font-mono text-[11px] uppercase tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+                Archivo
+            </a>
+<a class="flex items-center gap-4 text-[#E5E2E1]/40 hover:text-[#E5E2E1] p-2 font-mono text-[11px] uppercase tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+                Estado
+            </a>
+<a class="flex items-center gap-4 text-[#E5E2E1]/40 hover:text-[#E5E2E1] p-2 font-mono text-[11px] uppercase tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined">sensors</span>
+                Comunicaciones
+            </a>
+<a class="flex items-center gap-4 text-[#E5E2E1]/40 hover:text-[#E5E2E1] p-2 font-mono text-[11px] uppercase tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+                Registros
+            </a>
+</nav>
+<div class="mt-auto pt-8 border-t border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-mono text-secondary">SISTEMA COMPROMETIDO</span>
+<span class="text-[9px] font-mono text-[#8B0000] animate-pulse">ERROR_0X8F</span>
+</div>
+</div>
+</div>
+</aside>
+</body></html>

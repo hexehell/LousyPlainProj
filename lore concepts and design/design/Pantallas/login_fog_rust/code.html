@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FOG &amp; RUST - Access Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "secondary": "#b7ccb9",
+                        "on-tertiary-fixed": "#1f1b19",
+                        "on-secondary": "#233427",
+                        "inverse-surface": "#e5e2e1",
+                        "outline": "#aa8984",
+                        "error-container": "#93000a",
+                        "tertiary": "#cec5c1",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-container": "#47413f",
+                        "secondary-fixed": "#d3e8d5",
+                        "on-error": "#690005",
+                        "surface-bright": "#3a3939",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#ffb4a8",
+                        "on-primary-container": "#ff907f",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-container": "#a9beab",
+                        "on-primary-fixed": "#410000",
+                        "primary": "#ffb4a8",
+                        "secondary-fixed-dim": "#b7ccb9",
+                        "inverse-primary": "#b52619",
+                        "background": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary": "#342f2d",
+                        "secondary-container": "#3b4d3f",
+                        "on-tertiary-fixed-variant": "#4b4643",
+                        "on-tertiary-container": "#b6adaa",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface-variant": "#e3beb8",
+                        "primary-fixed": "#ffdad4",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#920703",
+                        "on-secondary-fixed": "#0e1f13",
+                        "tertiary-fixed": "#eae1dd",
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "tertiary-fixed-dim": "#cec5c1",
+                        "primary-container": "#8b0000",
+                        "on-primary": "#690000",
+                        "outline-variant": "#5a403c",
+                        "on-secondary-fixed-variant": "#394b3d",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed-dim": "#ffb4a8"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 10px rgba(139, 0, 0, 0.1);
+        }
+        .flicker-hover:hover {
+            animation: flicker 0.3s infinite step-end;
+        }
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.9; }
+        }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-container selection:text-on-primary-container font-body overflow-hidden">
+<!-- Atmospheric Overlays -->
+<div class="noise-overlay"></div>
+<div class="scanlines"></div>
+<!-- Liminal Background Image -->
+<div class="fixed inset-0 z-0">
+<img alt="liminal space of a dark abandoned hospital hallway with heavy fog and distant flickering light" class="w-full h-full object-cover opacity-20 sepia brightness-50 contrast-125" data-alt="liminal space of a dark abandoned hospital hallway with heavy fog and distant flickering light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUghT8l3h4ffeIdd3ZFuOZbkdK8DkSJOEKZdYq32cwZv00ZeJrF8GGcEBEoQ-jV463CLHAA4UDk6eIYdWIjIfun7aWsrVThRrT0lCgQcQ6yeyFVBM6_UF3kAY4Pho0w0KbLRSlkTdaj9iUu0_TyoD-y8vxZSUbaszuOSaK656qrJh2Ft4kagfICVU3Mgl4aDolgd7g1aYTP7oJXzagY4jKgxR1SA2UkCNGwERA-h8pd0E7nnL--z8p1tuTIxq2yfOApainCcyVtfXR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-surface-dim"></div>
+</div>
+<main class="relative z-10 flex min-h-screen items-center justify-center p-6">
+<div class="w-full max-w-md space-y-12">
+<!-- Branding Area -->
+<header class="text-center space-y-2">
+<div class="flex justify-center mb-4">
+<span class="text-3xl font-bold font-headline tracking-widest text-stone-400 dark:text-stone-600 sepia opacity-80 uppercase italic">
+                        FOG &amp; RUST
+                    </span>
+</div>
+<div class="h-px w-12 bg-outline-variant/30 mx-auto"></div>
+<p class="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-stone-500 mt-4">
+                    Terminal Node: 0x8F-712 // Status: Encrypted
+                </p>
+</header>
+<!-- Login Container -->
+<section class="bg-surface-container-low/80 backdrop-blur-xl p-8 border border-outline-variant/20 inner-glow relative">
+<!-- Asymmetric Corner Cut Decor -->
+<div class="absolute top-0 right-0 w-8 h-8 bg-surface border-b border-l border-outline-variant/20" style="clip-path: polygon(100% 0, 0 0, 100% 100%);"></div>
+<form class="space-y-8">
+<div class="space-y-6">
+<!-- Username Field -->
+<div class="space-y-2">
+<label class="block font-label text-[0.6875rem] uppercase tracking-[0.2em] text-on-surface-variant/70" for="username">
+                                Identifier
+                            </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 px-4 py-3 text-on-surface font-mono text-sm focus:ring-0 focus:border-secondary transition-all outline-none inner-glow" id="username" name="username" placeholder="UNNAMED_ENTITY" required="" type="text"/>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label text-[0.6875rem] uppercase tracking-[0.2em] text-on-surface-variant/70" for="password">
+                                    Cipher Key
+                                </label>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 px-4 py-3 text-on-surface font-mono text-sm focus:ring-0 focus:border-secondary transition-all outline-none inner-glow" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-container text-on-primary py-4 font-headline text-lg tracking-widest uppercase flicker-hover transition-all duration-300 relative group overflow-hidden" type="submit">
+<span class="relative z-10">Access Protocol</span>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container to-primary opacity-0 group-hover:opacity-20 transition-opacity"></div>
+</button>
+<!-- Secondary Links -->
+<div class="flex justify-between items-center pt-4">
+<a class="font-mono text-[0.65rem] uppercase tracking-tighter text-stone-600 hover:text-secondary transition-colors duration-500" href="#">
+                            Lost Key?
+                        </a>
+<div class="h-px w-8 bg-stone-800"></div>
+<a class="font-mono text-[0.65rem] uppercase tracking-tighter text-stone-600 hover:text-secondary transition-colors duration-500" href="#">
+                            Register Identity
+                        </a>
+</div>
+</form>
+</section>
+<!-- System Footer Information -->
+<footer class="text-center">
+<p class="font-mono text-[0.6rem] text-stone-700 uppercase tracking-tighter opacity-50">
+                    © 1999 FOG &amp; RUST. ALL RIGHTS RESERVED. <br/>
+                    UNAUTHORIZED ACCESS WILL TRIGGER PROTOCOL 9.
+                </p>
+</footer>
+</div>
+</main>
+<!-- UI Decor Elements -->
+<div class="fixed bottom-8 left-8 z-20 hidden md:block">
+<div class="flex flex-col gap-1">
+<div class="w-1 h-8 bg-primary-container/40"></div>
+<div class="w-1 h-2 bg-secondary/20"></div>
+</div>
+</div>
+<div class="fixed top-8 right-8 z-20 hidden md:block">
+<div class="font-mono text-[0.5rem] text-stone-800 leading-tight text-right">
+            LAT: 53.3498° N<br/>
+            LONG: 6.2603° W<br/>
+            SIGNAL: WEAK
+        </div>
+</div>
+</body></html>
